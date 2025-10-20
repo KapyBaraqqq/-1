@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a2e;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.text-section {
+    flex: 1;
+}
+
+.image-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #ff6b6b;
+}
+
+.subtitle {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    line-height: 1.2;
+    color: #4ecdc4;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+.highlight {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd166;
+    border-left: 4px solid #ffd166;
+    padding-left: 15px;
+}
+
+ 
+.slider {
+    position: relative;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    transition: transform 0.3s ease;
+}
+
+.slide {
+    width: 33.333%;
+}
+
+.slide img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #2a2a3e;
+}
+
+ 
+input[type="radio"] {
+    display: none;
+}
+
+ 
+  #slide1:checked ~ .slides {
+    transform: translateX(0);
+}
+
+#slide2:checked ~ .slides {
+    transform: translateX(-33.333%);
+}
+
+#slide3:checked ~ .slides {
+    transform: translateX(-66.666%);
+}  
+
+.arrows {
+    position: absolute;
+    top: 50%;
+    right: -30px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.arrow {
+    background: #817a7a;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.arrow:hover {
+    background: #ff5252;
+}
+
+ 
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .highlight {
+        text-align: left;
+    }
+    
+    .arrows {
+        right: -20px;
+    }
+}
